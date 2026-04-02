@@ -1,5 +1,6 @@
 import pytesseract
 import cv2
+import numpy as np
 from PIL import Image
 
 
@@ -18,7 +19,13 @@ def main():
     print(f"Image mode: {img.mode}")
 
 
-    cv_img = np.array(pil_img)
+    cv_img = np.array(img)
+
+    cv_img = cv2.cvtColor(cv_img, cv2.COLOR_RGB2BGR)
+
+    print(cv_img)
+
+    # pil_img  = Image.fromarray(cv_img)
 
 
 
@@ -30,7 +37,11 @@ def main():
 
 
 
-    # text = pytesseract.image_to_string(img)
+
+
+
+
+    # text = pytesseract.image_to_string(pil_img)
     # print(text)
 
 
